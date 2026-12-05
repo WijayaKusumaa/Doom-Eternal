@@ -17,7 +17,6 @@ import { P_SetupLevel, P_SetExternals as P_SetupSetExternals } from './p_setup.j
 import { R_NewMap, R_RenderPlayerView, R_SetupFrame } from './r_main.js';
 import { D_FreeCamera } from './d_freecamera.js';
 import { D_KeyboardInput } from './d_keyboard.js';
-import { D_UpdateMobileUI } from './d_mobile.js';
 import { players, consoleplayer } from './doomstat.js';
 import * as THREE from 'three';
 // Eagerly imported so loadLevel can run synchronously — vanilla's
@@ -134,7 +133,13 @@ function getOverlay() {
 }
 
 function D_Display() {
-  D_UpdateMobileUI(gamestate, doomstat.demoplayback, doomstat.menuactive);
+  if (typeof window !== 'undefined' && window.TouchInput?.enabled) {
+    const tcRoot = document.getElementById('tc-root');
+    if (tcRoot !== null) {
+      const show = gamestate === gamestate_t.GS_LEVEL && doomstat.demoplayback !== true && doomstat.menuactive !== true;
+      tcRoot.style.display = show ? 'block' : 'none';
+    }
+  }
   if (gamestate === gamestate_t.GS_DEMOSCREEN) {
     D_PageDrawer();
     if (renderer !== null) renderer.render(scene, camera);

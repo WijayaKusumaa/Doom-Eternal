@@ -43,7 +43,7 @@ export function I_InitGraphics() {
   // Three.js renderer
   const container = document.getElementById('container');
   renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000);
   // Doom palette values are art-directed for direct CRT display. We keep
@@ -70,6 +70,7 @@ export function I_InitGraphics() {
   rgbaBuffer = scratchCanvas.getContext('2d').createImageData(SCREENWIDTH, SCREENHEIGHT);
 
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
 
   // Keyboard
   window.addEventListener('keydown', onKeyDown);
@@ -88,7 +89,8 @@ export function I_InitGraphics() {
       return;
     }
     if (_doomstat.gamestate === 0 /*GS_LEVEL*/ && _doomstat.demoplayback !== true) {
-      if (document.pointerLockElement !== renderer.domElement) {
+      if (!window.matchMedia('(pointer: coarse)').matches &&
+          document.pointerLockElement !== renderer.domElement) {
         renderer.domElement.requestPointerLock?.();
       }
       return;
@@ -161,6 +163,7 @@ function captureScreenshot() {
 export function I_ShutdownGraphics() {
   if (renderer) renderer.dispose();
   window.removeEventListener('resize', resize);
+  window.removeEventListener('orientationchange', resize);
   window.removeEventListener('keydown', onKeyDown);
   window.removeEventListener('keyup',   onKeyUp);
   window.removeEventListener('mousemove', onMouseMove);

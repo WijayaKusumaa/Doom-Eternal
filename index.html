@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Wijaya Kusuma — Three.js Doom</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #000; color: #fff; font-family: monospace; overflow: hidden; touch-action: none; }
+  html, body, canvas { margin: 0; padding: 0; background: #000; color: #fff; font-family: monospace; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
   #container { position: fixed; inset: 0; }
   #overlay { position: fixed; inset: 0; pointer-events: none; }
   #brand-badge {
@@ -34,6 +34,7 @@
 <div id="container"></div>
 <canvas id="overlay"></canvas>
 <div id="brand-badge">WIJAYA KUSUMA // DOOM WebGL</div>
+<script src="touch-controls.js"></script>
 <script type="module" src="./src/i_main.js"></script>
 </body>
 </html>

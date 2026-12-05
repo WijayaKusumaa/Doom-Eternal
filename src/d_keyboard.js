@@ -6,7 +6,6 @@
 
 import { renderer } from './i_video.js';
 import { BT_SPECIAL, BTS_PAUSE } from './d_event.js';
-import { D_InitMobileControls, D_GetMobileInput } from './d_mobile.js';
 
 // Cache cross-module references at module load — keystrokes are a hot path
 // and `await import()` per event adds microtask latency. The dynamic-import
@@ -35,7 +34,6 @@ let _listenersInstalled = false;
 function installListeners() {
   if (_listenersInstalled) return;
   _listenersInstalled = true;
-  D_InitMobileControls();
   document.addEventListener('keydown', async (e) => {
       keys.add(e.code);
       // preventDefault must run SYNCHRONOUSLY during dispatch — call it before
@@ -141,6 +139,7 @@ function installListeners() {
     // shouldn't grab the cursor — the user might want to click out.
     const ds = await import('./doomstat.js');
     if (ds.gamestate === 0 /*GS_LEVEL*/ && !ds.demoplayback &&
+        !window.matchMedia('(pointer: coarse)').matches &&
         document.pointerLockElement !== renderer.domElement) {
       renderer.domElement.requestPointerLock?.();
     }
@@ -154,6 +153,7 @@ function installListeners() {
 // Called when a level starts — captures the mouse for look-around. Falls back
 // silently if the browser refuses (e.g. requires a user gesture in some flows).
 export function D_AcquirePointerLock() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
   try { renderer.domElement.requestPointerLock?.(); } catch { /* ignore */ }
 }
 
@@ -198,19 +198,22 @@ export const D_KeyboardInput = {
     if (keys.has('ArrowLeft'))  cmd.angleturn =  tspeed;
     if (keys.has('ArrowRight')) cmd.angleturn = -tspeed;
 
-    // Mouse contribution. Clamp to a 16-bit-safe range so cmd.angleturn
+    // Mouse + TouchInput contribution. Clamp to a 16-bit-safe range so cmd.angleturn
     // (stored as a signed short in demo recordings) doesn't wrap on big spins.
-    const mob = D_GetMobileInput();
-    if (Math.abs(mob.moveY) > 0.08) {
-      const mFwd = Math.round(mob.moveY * 50);
-      cmd.forwardmove = Math.max(-50, Math.min(50, cmd.forwardmove + mFwd));
-    }
-    if (Math.abs(mob.moveX) > 0.08) {
-      const mSide = Math.round(mob.moveX * 40);
-      cmd.sidemove = Math.max(-40, Math.min(40, cmd.sidemove + mSide));
+    const ti = (typeof window !== 'undefined' && window.TouchInput?.enabled) ? window.TouchInput : null;
+    let lookX = 0;
+    if (ti !== null) {
+      if (ti.move.y !== 0) {
+        cmd.forwardmove = Math.max(-50, Math.min(50, cmd.forwardmove + Math.round(ti.move.y * 50)));
+      }
+      if (ti.move.x !== 0) {
+        cmd.sidemove = Math.max(-40, Math.min(40, cmd.sidemove + Math.round(ti.move.x * 40)));
+      }
+      const l = ti.consumeLook();
+      lookX = l.x;
     }
 
-    let mouseTurn = ((mouseDX + mob.lookDX) * 8) | 0;
+    let mouseTurn = ((mouseDX + lookX) * 8) | 0;
     if (mouseTurn >  0x7fff) mouseTurn =  0x7fff;
     if (mouseTurn < -0x8000) mouseTurn = -0x8000;
     cmd.angleturn -= mouseTurn;
@@ -219,8 +222,8 @@ export const D_KeyboardInput = {
     mouseDX = 0;
 
     // Buttons.
-    const attack = (mouseButtons & 1) !== 0 || keys.has('ControlLeft') || mob.attack;
-    const use    = keys.has('Space') || mob.use;
+    const attack = (mouseButtons & 1) !== 0 || keys.has('ControlLeft') || (ti !== null && ti.fire);
+    const use    = keys.has('Space') || keys.has('KeyE') || (ti !== null && ti.jump);
     if (attack === true) cmd.buttons |= 1; // BT_ATTACK
     if (use === true) {
       cmd.buttons |= 2; // BT_USE
