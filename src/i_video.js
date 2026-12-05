@@ -13,7 +13,6 @@ import * as THREE from 'three';
 import { SCREENWIDTH, SCREENHEIGHT, KEY_LEFTARROW, KEY_RIGHTARROW, KEY_UPARROW, KEY_DOWNARROW, KEY_ESCAPE, KEY_ENTER, KEY_TAB, KEY_BACKSPACE, KEY_PAUSE, KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12, KEY_RSHIFT, KEY_RCTRL, KEY_RALT } from './doomdef.js';
 import { evtype_t, D_PostEvent } from './d_event.js';
 import { screens } from './v_video.js';
-import { D_UpdateMobileUI } from './d_mobile.js';
 
 // ---------- Three.js setup ----------
 export let renderer = null;
@@ -292,9 +291,6 @@ export function I_FinishUpdate() {
   const dy = (ch - dh) * 0.5;
   overlayCtx.clearRect(0, 0, cw, ch);
   overlayCtx.drawImage(scratchCanvas, 0, 0, SCREENWIDTH, SCREENHEIGHT, dx, dy, dw, dh);
-  if (_doomstat !== null) {
-    D_UpdateMobileUI(_doomstat.gamestate, _doomstat.demoplayback, _doomstat.menuactive);
-  }
 }
 
 export function I_WaitVBL(_count) { /* unused in browser */ }
