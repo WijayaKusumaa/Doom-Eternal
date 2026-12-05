@@ -127,25 +127,26 @@ function injectStyles() {
     }
     #mobile-stick-base {
       position: absolute;
-      left: max(22px, env(safe-area-inset-left));
-      bottom: max(22px, env(safe-area-inset-bottom));
-      width: 124px;
-      height: 124px;
+      left: max(18px, 4vw, env(safe-area-inset-left));
+      bottom: max(18px, 7vh, env(safe-area-inset-bottom));
+      width: clamp(86px, 25vh, 132px);
+      height: clamp(86px, 25vh, 132px);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(2px);
+      background: radial-gradient(circle, rgba(15, 18, 24, 0.25) 0%, rgba(15, 18, 24, 0.48) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.1s ease;
     }
     #mobile-stick-knob {
-      width: 52px;
-      height: 52px;
+      width: clamp(36px, 11vh, 54px);
+      height: clamp(36px, 11vh, 54px);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.32);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.72), rgba(210, 220, 235, 0.35));
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       transform: translate(0px, 0px);
       pointer-events: none;
     }
@@ -166,60 +167,57 @@ function injectStyles() {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: monospace;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      color: rgba(255, 255, 255, 0.85);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(2px);
-      transition: transform 0.06s ease, background 0.06s ease;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(16, 20, 28, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(3px);
+      transition: transform 0.06s ease, background 0.06s ease, border-color 0.06s ease;
+    }
+    .mobile-btn svg {
+      width: 54%;
+      height: 54%;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
     }
     .mobile-btn.active {
-      transform: scale(0.92);
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.9);
     }
     #btn-fire {
-      right: max(24px, env(safe-area-inset-right));
-      bottom: max(24px, env(safe-area-inset-bottom));
-      width: 82px;
-      height: 82px;
-      font-size: 13px;
-      background: rgba(210, 45, 45, 0.28);
-      border: 2px solid rgba(255, 90, 90, 0.55);
+      right: max(20px, 4.5vw, env(safe-area-inset-right));
+      bottom: max(20px, 7vh, env(safe-area-inset-bottom));
+      width: clamp(60px, 18vh, 88px);
+      height: clamp(60px, 18vh, 88px);
+      background: rgba(180, 28, 28, 0.38);
+      border: 2px solid rgba(255, 110, 110, 0.72);
     }
     #btn-fire.active {
-      background: rgba(230, 50, 50, 0.55);
+      background: rgba(235, 48, 48, 0.65);
+      border-color: #fff;
     }
     #btn-use {
-      right: calc(max(24px, env(safe-area-inset-right)) + 98px);
-      bottom: max(28px, env(safe-area-inset-bottom));
-      width: 60px;
-      height: 60px;
-      font-size: 12px;
-      background: rgba(255, 190, 60, 0.2);
-      border: 2px solid rgba(255, 210, 100, 0.45);
-    }
-    #btn-use.active {
-      background: rgba(255, 190, 60, 0.45);
+      right: calc(max(20px, 4.5vw, env(safe-area-inset-right)) + clamp(68px, 20vh, 102px));
+      bottom: max(20px, 7vh, env(safe-area-inset-bottom));
+      width: clamp(46px, 13vh, 62px);
+      height: clamp(46px, 13vh, 62px);
     }
     #btn-weap {
-      right: max(26px, env(safe-area-inset-right));
-      bottom: calc(max(24px, env(safe-area-inset-bottom)) + 98px);
-      width: 56px;
-      height: 56px;
-      font-size: 11px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      right: max(22px, 4.5vw, env(safe-area-inset-right));
+      bottom: calc(max(20px, 7vh, env(safe-area-inset-bottom)) + clamp(68px, 20vh, 102px));
+      width: clamp(46px, 13vh, 62px);
+      height: clamp(46px, 13vh, 62px);
     }
     #btn-menu {
-      top: max(12px, env(safe-area-inset-top));
-      right: max(14px, env(safe-area-inset-right));
-      width: auto;
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 8px;
-      font-size: 11px;
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      top: max(12px, 3vh, env(safe-area-inset-top));
+      right: max(14px, 3vw, env(safe-area-inset-right));
+      width: clamp(36px, 10vh, 44px);
+      height: clamp(36px, 10vh, 44px);
+      border-radius: 10px;
+      background: rgba(16, 20, 28, 0.48);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
     }
     #rotate-overlay {
       position: fixed;
@@ -276,6 +274,31 @@ function injectStyles() {
   document.head.appendChild(style);
 }
 
+const ICONS = {
+  fire: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="7"/>
+    <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+    <line x1="12" y1="2" x2="12" y2="6"/>
+    <line x1="12" y1="18" x2="12" y2="22"/>
+    <line x1="2" y1="12" x2="6" y2="12"/>
+    <line x1="18" y1="12" x2="22" y2="12"/>
+  </svg>`,
+  use: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 11V6a2 2 0 0 0-4 0v5"/>
+    <path d="M14 10V4a2 2 0 0 0-4 0v6"/>
+    <path d="M10 10.5V6a2 2 0 0 0-4 0v8"/>
+    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.5L3.3 16a2 2 0 0 1 2.8-2.8L8 15"/>
+  </svg>`,
+  weap: `<svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M7 4l2 2v12H7V4zm4 0l2 2v12h-2V4zm4 0l2 2v12h-2V4zM6 19h12v2H6v-2z"/>
+  </svg>`,
+  menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+    <line x1="4" y1="7" x2="20" y2="7"/>
+    <line x1="4" y1="12" x2="20" y2="12"/>
+    <line x1="4" y1="17" x2="20" y2="17"/>
+  </svg>`,
+};
+
 function buildOverlayDOM() {
   _rotateEl = document.createElement('div');
   _rotateEl.id = 'rotate-overlay';
@@ -303,10 +326,10 @@ function buildOverlayDOM() {
         <div id="mobile-stick-knob"></div>
       </div>
     </div>
-    <div id="btn-fire" class="mobile-btn">FIRE</div>
-    <div id="btn-use" class="mobile-btn">USE</div>
-    <div id="btn-weap" class="mobile-btn">WEAP</div>
-    <div id="btn-menu" class="mobile-btn">MENU</div>
+    <button id="btn-fire" class="mobile-btn" type="button" aria-label="Fire">${ICONS.fire}</button>
+    <button id="btn-use" class="mobile-btn" type="button" aria-label="Use">${ICONS.use}</button>
+    <button id="btn-weap" class="mobile-btn" type="button" aria-label="Switch Weapon">${ICONS.weap}</button>
+    <button id="btn-menu" class="mobile-btn" type="button" aria-label="Menu">${ICONS.menu}</button>
   `;
   document.body.appendChild(_controlsEl);
 }
@@ -333,7 +356,7 @@ function bindTouchControls() {
   let stickTouchId = null;
   let stickCenterX = 0;
   let stickCenterY = 0;
-  const maxRadius = 46;
+  let maxRadius = 46;
 
   function updateStick(clientX, clientY) {
     let dx = clientX - stickCenterX;
@@ -364,6 +387,7 @@ function bindTouchControls() {
     const rect = stickBase.getBoundingClientRect();
     stickCenterX = rect.left + rect.width * 0.5;
     stickCenterY = rect.top + rect.height * 0.5;
+    maxRadius = Math.max(28, rect.width * 0.38);
     updateStick(t.clientX, t.clientY);
   }, { passive: false });
 
