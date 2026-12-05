@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Wijaya Kusuma — Three.js Doom</title>
 <style>
-  html, body, canvas { margin: 0; padding: 0; background: #000; color: #fff; font-family: monospace; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  html, body { margin: 0; padding: 0; background: #000; color: #fff; font-family: monospace; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  canvas { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
   #container { position: fixed; inset: 0; }
   #overlay { position: fixed; inset: 0; pointer-events: none; }
   #brand-badge {
@@ -19,6 +20,55 @@
     letter-spacing: 0.8px;
     color: rgba(255, 255, 255, 0.55);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  }
+  #rotate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(8, 8, 12, 0.94);
+    color: #f3f3f3;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    font-family: monospace;
+    gap: 14px;
+  }
+  #rotate-overlay .rotate-icon {
+    font-size: 46px;
+    animation: rotateHint 1.8s ease-in-out infinite;
+  }
+  #rotate-overlay .rotate-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff5252;
+  }
+  #rotate-overlay .rotate-sub {
+    font-size: 13px;
+    color: #bdbdbd;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+  #rotate-fs-btn {
+    margin-top: 6px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 82, 82, 0.7);
+    background: rgba(255, 82, 82, 0.2);
+    color: #fff;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @keyframes rotateHint {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+  }
+  @media (pointer: coarse) and (orientation: portrait) {
+    #rotate-overlay { display: flex; }
   }
 </style>
 <script type="importmap">
@@ -34,6 +84,12 @@
 <div id="container"></div>
 <canvas id="overlay"></canvas>
 <div id="brand-badge">WIJAYA KUSUMA // DOOM WebGL</div>
+<div id="rotate-overlay">
+  <div class="rotate-icon">&#128241;</div>
+  <div class="rotate-title">Putar HP ke Mode Landscape</div>
+  <div class="rotate-sub">Untuk bermain, putar perangkat ke posisi horizontal (landscape) agar analog dan tombol tampil optimal.</div>
+  <button id="rotate-fs-btn" type="button" onclick="(async()=>{try{await document.documentElement.requestFullscreen?.();}catch{}try{await screen.orientation?.lock?.('landscape');}catch{}})()">Masuk Fullscreen &amp; Landscape</button>
+</div>
 <script src="touch-controls.js"></script>
 <script type="module" src="./src/i_main.js"></script>
 </body>

@@ -99,6 +99,7 @@
     #tc-jump   { right: 128px; bottom: 28px; }
     #tc-use    { right: 30px; bottom: 150px; width: 60px; height: 60px; }
     #tc-reload { right: 104px; bottom: 120px; width: 60px; height: 60px; }
+    #tc-menu   { top: 14px; right: 14px; width: 54px; height: 34px; border-radius: 8px; font-size: 11px; }
   `;
   document.head.appendChild(css);
 
@@ -111,7 +112,8 @@
     <div id="tc-fire" class="tc-btn">FIRE</div>
     <div id="tc-jump" class="tc-btn">JUMP</div>
     <div id="tc-use" class="tc-btn">USE</div>
-    <div id="tc-reload" class="tc-btn">RELOAD</div>`;
+    <div id="tc-reload" class="tc-btn">RELOAD</div>
+    <div id="tc-menu" class="tc-btn">MENU</div>`;
   document.body.appendChild(root);
 
   const $ = (id) => root.querySelector(id);
@@ -215,6 +217,15 @@
     () => { state.jump = false; setKey(CFG.keys.jump, false); });
   bindButton('#tc-use',    () => setKey(CFG.keys.use, true),    () => setKey(CFG.keys.use, false));
   bindButton('#tc-reload', () => setKey(CFG.keys.reload, true), () => setKey(CFG.keys.reload, false));
+  bindButton('#tc-menu',
+    () => setKey({ key: 'Escape', code: 'Escape' }, true),
+    () => setKey({ key: 'Escape', code: 'Escape' }, false));
+
+  /* ---------- auto-fullscreen + lock landscape pada sentuhan pertama ---------- */
+  document.addEventListener('touchstart', async () => {
+    try { await document.documentElement.requestFullscreen?.(); } catch {}
+    try { await screen.orientation?.lock?.('landscape'); } catch {}
+  }, { passive: true, once: true });
 
   /* ---------- keamanan: lepas semua input saat app di-background / rotate ---------- */
   window.addEventListener('blur', releaseAll);
